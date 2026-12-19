@@ -40,6 +40,7 @@ for (const c of D.candidates) {
 }
 for (const e of D.elections) if (!D.candidates.some(c => c.election === e.id)) err(`${e.id} has no candidates`);
 for (const o of Object.values(D.orgs)) { if (!url(o.url)) err(`${o.name}: bad link`); if (!Array.isArray(o.t) || !o.t.length || o.t.some(k => !D.tendencies[k])) err(`${o.name}: unknown tendency ${o.t}`); (o.states || []).forEach(s => { if (!states.has(s)) err(`${o.name}: bad state ${s}`); }); }
+for (const x of D.targets) { if (!states.has(x.state) || !x.sources?.length || x.sources.some(([u]) => !url(u))) err(`target ${x.name}: bad state or sources`); }
 for (const x of D.coming) { if (!states.has(x.state) || !url(x.url)) err(`coming ${x.place}: bad state or link`); }
 for (const [k, t] of Object.entries(D.tendencies)) if (!t.name || !t.blurb || !['often', 'sometimes', 'rarely', 'never'].includes(t.runs)) err(`tendency ${k} incomplete`);
 console.log(`${D.elections.length} elections, ${D.candidates.length} candidates, ${Object.keys(D.orgs).length} organisations`);

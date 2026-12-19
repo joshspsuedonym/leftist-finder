@@ -58,7 +58,8 @@
       if (!nums.length) return true;
       const area = norm(c.area).split(' ');
       // a citywide race is on everyone's ballot in that city, so it stays when the city was named too
-      return nums.some(n => area.includes(n)) || (c.area === 'Citywide' && text.some(w => norm(e.place).includes(w)));
+      const wide = c.area === 'Citywide' || c.area === 'Statewide';
+      return nums.some(n => area.includes(n)) || (wide && text.some(w => norm(e.place).includes(w)));
     };
     const live = D.elections.filter(e => daysTo(e.date) >= 0).sort((a, b) => a.date.localeCompare(b.date));
     const blocks = live.map(e => {
@@ -67,7 +68,7 @@
       const n = daysTo(e.date);
       return `<section class="elec" aria-labelledby="el-${e.id}">
         <div class="elec-h">
-          <div><h3 id="el-${e.id}">${esc(e.title)}</h3><p class="when"><b>${esc(fmt(e.date))}</b> · ${n === 0 ? 'today' : `in ${n} day${n === 1 ? '' : 's'}`}</p></div>
+          <div><h3 id="el-${e.id}">${esc(e.title)}</h3><p class="when">${e.approx ? `<b>${esc(e.approx)}</b>` : `<b>${esc(fmt(e.date))}</b> · ${n === 0 ? 'today' : `in ${n} day${n === 1 ? '' : 's'}`}`}</p></div>
           <span class="place">${esc(e.place)}, ${esc(e.state)}</span>
         </div>
         <p class="kind ${e.closed ? 'closed' : ''}">${esc(e.kind)}${e.runoff ? ' ' + esc(e.runoff) : ''}</p>
@@ -84,6 +85,12 @@
           ${tk && D.tendencies[tk].runs !== 'often' ? `<p><b>${esc(D.tendencies[tk].name)}:</b> ${esc(D.tendencies[tk].blurb)} ${({ never: 'This current doesn\'t run candidates, so there may never be any here.', rarely: 'Groups in this current rarely run candidates.', sometimes: 'Groups in this current run candidates now and then, usually announced closer to the election.' })[D.tendencies[tk].runs]}</p>` : ''}
           <p>Most 2027 and 2028 endorsements haven't been announced yet. Check the groups below for your area, or use <a href="#check">the candidate check</a> on the people already running.</p></div>`;
     const soon = D.coming.filter(x => !st || x.state === st);
+    const tg = D.targets.filter(x => !st || x.state === st).filter(x => !q || norm([x.name, x.office, STATE[x.state]].join(' ')).includes(q));
+    if (tg.length && !tk) html += `<section class="targets" aria-labelledby="h-tg"><h3 id="h-tg">2028: incumbents the left wants to replace</h3>
+      <p class="muted small">Not candidates: these are the people a left challenger would run against. Challengers appear in the list above once they declare.</p>
+      <div class="tg-list">${tg.map(x => `<article class="tg"><h4>${esc(x.name)}</h4><p class="office">${esc(x.office)} · <span class="muted">${esc(x.role)}</span></p>
+        <p><span class="badge ${/declared:/.test(x.status) ? 'soc' : 'rec'}">${esc(x.status)}</span></p><p>${esc(x.text)}</p>
+        <p class="src"><span class="muted">Sources:</span> ${x.sources.map(link).join(' · ')}</p></article>`).join('')}</div></section>`;
     if (soon.length) html += `<div class="coming"><h3>Coming up</h3><ul>${soon.map(x => `<li><b>${esc(x.place)}, ${esc(x.state)}:</b> ${esc(x.text)} ${link([x.url, 'Details'])}</li>`).join('')}</ul></div>`;
     $('#results').innerHTML = html;
     $('#orgs').innerHTML = Object.values(D.orgs).filter(o => (!o.states || !st || o.states.includes(st)) && (!tk || o.t.includes(tk))).map(o => `

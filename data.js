@@ -81,6 +81,16 @@ window.LF = {
       lookup: ['https://vote.phila.gov/', 'Find your council district'],
       official: ['https://vote.phila.gov/', 'Philadelphia City Commissioners'],
       sources: [['https://www.berkspa.gov/getmedia/204214cb-6e78-4b8c-be68-d2376a43ad63/Future-Election-Dates-2026-32.pdf', 'Pennsylvania future election dates (Berks County)'], ['https://en.wikipedia.org/wiki/2027_Philadelphia_City_Council_election', 'Wikipedia: 2027 Philadelphia City Council election']] },
+    { id: 'pa-sen-2028', place: 'Pennsylvania', state: 'PA', date: '2028-04-25', approx: 'Expected spring 2028 (date not set; lawmakers may move it)',
+      title: 'Pennsylvania U.S. Senate Democratic primary',
+      kind: 'Closed primary: only registered Democrats can vote in it.', closed: true,
+      official: ['https://www.pa.gov/agencies/vote/elections/upcoming-elections', 'Pennsylvania Department of State'],
+      sources: [['https://witf.org/2024/01/09/to-boost-pa-s-election-power-lawmaker-hopes-to-change-2028-primary-date', 'WITF: 2028 primary date']] },
+    { id: 'ny-sen-2028', place: 'New York', state: 'NY', date: '2028-06-27', approx: 'Expected late June 2028 (date not set yet)',
+      title: 'New York U.S. Senate Democratic primary',
+      kind: 'Closed primary: only registered Democrats can vote in it. Chuck Schumer is not running again, so the seat is open.', closed: true,
+      official: ['https://elections.ny.gov/', 'New York State Board of Elections'],
+      sources: [['https://www.amny.com/opinion/columnists/mark-chiusano/when-is-new-york-s-primary-the-answer-is-complicated-1.18107926', 'amNY: New York federal primaries are in June']] },
   ],
 
   // tier: 'socialist' = endorsed by (or, with rel: 'member', a member of) a socialist organisation, or running on a socialist party line.
@@ -114,6 +124,12 @@ window.LF = {
       about: 'Long-time PSL member and community organizer from Elyria-Swansea, running as a socialist. His platform includes a social housing authority with rent control, worker control of companies, banning data centers and ending mass surveillance.',
       site: 'https://ponchofordenver.com/',
       sources: [['https://ponchofordenver.com/about', 'Campaign: about Poncho'], ['https://yellowscene.com/2026/10/24/socialism-is-on-the-ballot-in-denver-for-the-2027-city-council-district-9-election/', 'Yellow Scene, Oct 24, 2026 (campaign press release)']] },
+    { name: 'Alexandria Ocasio-Cortez', election: 'ny-sen-2028', office: 'U.S. Senate', area: 'Statewide', status: 'Open seat', tier: 'socialist', by: ['dsa'], rel: 'member',
+      about: 'Representative for NY-14 since 2019 and a DSA member. Announced on December 8, 2026 that she will run for the seat Chuck Schumer is leaving, with a formal launch in 2027. No other Democrat had declared at the time.',
+      sources: [['https://www.cbsnews.com/news/alexandria-ocasio-cortez-aoc-senate-race-chuck-schumer/', 'CBS News, Dec 8, 2026'], ['https://www.cnbc.com/2026/12/08/progressive-ocasio-cortez-launches-bid-to-succeed-schumer-in-us-senate.html', 'CNBC, Dec 8, 2026']] },
+    { name: 'Ahmed Moor', election: 'pa-sen-2028', office: 'U.S. Senate', area: 'Statewide', status: 'Challenger', tier: 'socialist', by: ['dsa'], rel: 'member',
+      about: 'Writer and businessman from West Philadelphia and a dues-paying member of Philly DSA, according to the Philadelphia Inquirer. Challenging Sen. John Fetterman on a "dignity agenda" of free healthcare, free childcare and affordable housing. DSA has not endorsed him yet.',
+      sources: [['https://www.newsweek.com/fetterman-schumer-jeffries-which-democrats-could-face-dsa-primaries-12706073', 'Newsweek: which Democrats could face DSA primaries']]},
     { name: 'Will Gross', election: 'phl-2027', office: 'City Council, 1st District', area: '1st District', status: 'Challenger', tier: 'socialist', by: ['dsa'],
       about: 'Labor organizer with AFSCME District Council 47. Challenging incumbent Mark Squilla in the Democratic primary.',
       site: 'https://willforphilly.com',
@@ -126,6 +142,22 @@ window.LF = {
       about: 'Public interest lawyer at Community Legal Services who helped set up the city\'s Eviction Diversion Program.',
       site: 'https://vikforphilly.com',
       sources: [['https://www.phillydsa.org/endorsements', 'Philly DSA endorsements'], ['https://en.wikipedia.org/wiki/2027_Philadelphia_City_Council_election', 'Wikipedia: 2027 Philadelphia City Council election']] },
+  ],
+
+  // Incumbents the left has said it wants to replace, with or without a declared challenger.
+  targets: [
+    { name: 'Hakeem Jeffries', office: 'U.S. House, NY-8 (Brooklyn)', state: 'NY', role: 'House Democratic leader, expected Speaker',
+      status: 'No challenger declared', text: 'NYC-DSA\'s co-chair has not ruled out a DSA-backed primary in 2028 or 2030. Council member Chi Ossé explored a challenge in 2025 but dropped it after the chapter declined to endorse him.',
+      sources: [['https://www.newsweek.com/fetterman-schumer-jeffries-which-democrats-could-face-dsa-primaries-12706073', 'Newsweek: which Democrats could face DSA primaries'], ['https://www.timesofisrael.com/jewish-leaders-rush-to-defense-of-hakeem-jeffries-as-emboldened-dsa-puts-him-in-crosshairs/', 'Times of Israel']] },
+    { name: 'John Fetterman', office: 'U.S. Senate, Pennsylvania', state: 'PA', role: 'Senator',
+      status: 'Challenger declared: Ahmed Moor', text: 'The Pennsylvania Working Families Party has said it will back a challenger. Allies of Rep. Summer Lee, a democratic socialist, want her to run; she hasn\'t decided.',
+      sources: [['https://www.newsweek.com/fetterman-schumer-jeffries-which-democrats-could-face-dsa-primaries-12706073', 'Newsweek: which Democrats could face DSA primaries']] },
+    { name: 'Ritchie Torres', office: 'U.S. House, NY-15 (Bronx)', state: 'NY', role: 'Representative',
+      status: 'No challenger declared', text: 'Progressive organisers say there is "clearly a lot of hunger" to challenge him in 2028.',
+      sources: [['https://www.newsweek.com/fetterman-schumer-jeffries-which-democrats-could-face-dsa-primaries-12706073', 'Newsweek: which Democrats could face DSA primaries']] },
+    { name: 'Hillary Scholten', office: 'U.S. House, MI-3 (Grand Rapids)', state: 'MI', role: 'Representative',
+      status: 'No challenger declared', text: 'Named by left organisers as a top target for a 2028 primary challenge.',
+      sources: [['https://www.newsweek.com/fetterman-schumer-jeffries-which-democrats-could-face-dsa-primaries-12706073', 'Newsweek: which Democrats could face DSA primaries']] },
   ],
 
   // Endorsement processes known to be open, for places with nothing listed yet.

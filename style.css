@@ -122,3 +122,8 @@ legend { font-weight: 800; padding: 0 6px; }
 .kind-c p { margin: 0; font-size: 14.5px; }
 .kind-m { color: var(--mute); font-size: 13.5px !important; }
 .lnk { font: inherit; color: var(--red); background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.targets { display: grid; gap: 10px; }
+.tg-list { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+.tg { background: var(--card); border: 1px dashed var(--line); border-radius: 10px; padding: 14px 16px; display: grid; gap: 6px; align-content: start; }
+.tg p { margin: 0; font-size: 15px; }
+.tg h4 { font-size: 18px; font-weight: 800; }
