@@ -167,6 +167,33 @@ window.LF = {
     { place: 'Burlington', state: 'VT', text: 'The four district city council seats are up on Town Meeting Day, March 2027. The Progressive Party picks its candidates at a caucus.', url: 'https://www.progressiveparty.org/' },
   ],
 
+  // How each state's primary for Congress works (NCSL, updated May 19, 2026). DC isn't in NCSL's table.
+  primaries: {
+    source: ['https://www.ncsl.org/elections-and-campaigns/state-primary-election-types', 'NCSL: state primary election types (updated May 19, 2026)'],
+    types: {
+      open: 'Open: any voter can choose the Democratic ballot, with no party registration needed.',
+      unaff: 'Open to unaffiliated: registered Democrats and unaffiliated voters can vote in the Democratic primary. Members of other parties would have to switch.',
+      popen: 'Partially open: any voter can choose the Democratic ballot, but you declare it publicly and it may be recorded.',
+      pclosed: 'Partially closed: registered Democrats can vote. Unaffiliated voters only if the party allows it, so check before relying on it.',
+      eclosed: 'Effectively closed: the law lets parties open their primaries, but both currently allow only their own members. Register as a Democrat.',
+      closed: 'Closed: only registered Democrats can vote in the Democratic primary. Register as a Democrat before your state\'s deadline.',
+      top2: 'Top-two: there is no party primary. Everyone votes on one ballot and the top two go to November, so a left challenger can face an establishment Democrat in the general election too.',
+      top4: 'Top-four: there is no party primary. Everyone votes on one ballot and the top four go to November, where ranked-choice voting decides.',
+      la: 'Louisiana: the rules differ by office and recently changed. Check with the Secretary of State before the election.',
+      dc: 'DC: a 2024 ballot measure (Initiative 83) changed who can vote in party primaries. Check with the DC Board of Elections.',
+    },
+    by: { AL: 'open', AK: 'top4', AZ: 'unaff', AR: 'open', CA: 'top2', CO: 'unaff', CT: 'pclosed', DE: 'closed', DC: 'dc', FL: 'closed', GA: 'open', HI: 'open', ID: 'pclosed', IL: 'popen', IN: 'popen', IA: 'popen', KS: 'pclosed', KY: 'closed', LA: 'la', ME: 'unaff', MD: 'eclosed', MA: 'unaff', MI: 'open', MN: 'open', MS: 'open', MO: 'open', MT: 'open', NE: 'open', NV: 'popen', NH: 'unaff', NJ: 'closed', NM: 'unaff', NY: 'closed', NC: 'unaff', ND: 'open', OH: 'popen', OK: 'eclosed', OR: 'eclosed', PA: 'closed', RI: 'unaff', SC: 'open', SD: 'pclosed', TN: 'closed', TX: 'open', UT: 'pclosed', VT: 'open', VA: 'open', WA: 'top2', WV: 'pclosed', WI: 'open', WY: 'closed' },
+  },
+
+  // Signs that an incumbent Democrat belongs to the party establishment.
+  establishment: [
+    'Holds a party leadership post, or is backed by leadership PACs and the party\'s campaign committee',
+    'Takes corporate PAC money, or is helped by super PACs funded by billionaires, AIPAC, crypto or real estate',
+    'Won\'t co-sponsor Medicare for All, or votes against expanding public programmes',
+    'Spends money or endorsements against left candidates in primaries',
+    'Votes with Republicans on budget cuts, deregulation or weakening unions',
+  ],
+
   states: [['AL','Alabama'],['AK','Alaska'],['AZ','Arizona'],['AR','Arkansas'],['CA','California'],['CO','Colorado'],['CT','Connecticut'],['DE','Delaware'],['DC','District of Columbia'],['FL','Florida'],['GA','Georgia'],['HI','Hawaii'],['ID','Idaho'],['IL','Illinois'],['IN','Indiana'],['IA','Iowa'],['KS','Kansas'],['KY','Kentucky'],['LA','Louisiana'],['ME','Maine'],['MD','Maryland'],['MA','Massachusetts'],['MI','Michigan'],['MN','Minnesota'],['MS','Mississippi'],['MO','Missouri'],['MT','Montana'],['NE','Nebraska'],['NV','Nevada'],['NH','New Hampshire'],['NJ','New Jersey'],['NM','New Mexico'],['NY','New York'],['NC','North Carolina'],['ND','North Dakota'],['OH','Ohio'],['OK','Oklahoma'],['OR','Oregon'],['PA','Pennsylvania'],['RI','Rhode Island'],['SC','South Carolina'],['SD','South Dakota'],['TN','Tennessee'],['TX','Texas'],['UT','Utah'],['VT','Vermont'],['VA','Virginia'],['WA','Washington'],['WV','West Virginia'],['WI','Wisconsin'],['WY','Wyoming']],
 
   // The "check a candidate yourself" questions. w = weight; strong = qualifies on its own.

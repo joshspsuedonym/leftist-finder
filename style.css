@@ -127,3 +127,11 @@ legend { font-weight: 800; padding: 0 6px; }
 .tg { background: var(--card); border: 1px dashed var(--line); border-radius: 10px; padding: 14px 16px; display: grid; gap: 6px; align-content: start; }
 .tg p { margin: 0; font-size: 15px; }
 .tg h4 { font-size: 18px; font-weight: 800; }
+.steps { margin: 18px 0 0; padding: 0; list-style: none; counter-reset: st; display: grid; gap: 14px; }
+.steps > li { counter-increment: st; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 16px 18px 16px 64px; position: relative; }
+.steps > li::before { content: counter(st); position: absolute; left: 18px; top: 16px; width: 32px; height: 32px; border-radius: 50%; background: var(--red); color: #fff; display: grid; place-items: center; font-weight: 800; }
+.steps h3 { font-size: 19px; margin-bottom: 6px; }
+.steps p { margin: 6px 0 0; font-size: 15.5px; }
+.estab { margin: 6px 0 0; padding-left: 20px; display: grid; gap: 4px; font-size: 15.5px; }
+.prim p:first-child { margin-top: 0; }
+@media (max-width: 720px) { .steps > li { padding-left: 18px; padding-top: 58px; } }

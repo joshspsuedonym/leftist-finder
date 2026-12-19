@@ -93,6 +93,15 @@
         <p class="src"><span class="muted">Sources:</span> ${x.sources.map(link).join(' · ')}</p></article>`).join('')}</div></section>`;
     if (soon.length) html += `<div class="coming"><h3>Coming up</h3><ul>${soon.map(x => `<li><b>${esc(x.place)}, ${esc(x.state)}:</b> ${esc(x.text)} ${link([x.url, 'Details'])}</li>`).join('')}</ul></div>`;
     $('#results').innerHTML = html;
+    // vote out the establishment, for the chosen state
+    const P = D.primaries;
+    $('#prim').innerHTML = st
+      ? `<p><b>${esc(STATE[st])}:</b> ${esc(P.types[P.by[st]])}</p><p class="small muted">Source: ${link(P.source)}${st === 'DC' ? ` · ${link(['https://www.dcboe.org/', 'DC Board of Elections'])}` : ''}</p>`
+      : `<p>Choose your state at the top of the page to see whether you can vote in its Democratic primary.</p>`;
+    const vt = D.targets.filter(x => !st || x.state === st);
+    const vc = D.candidates.filter(c => c.tier === 'socialist' && (!st || EL[c.election].state === st) && daysTo(EL[c.election].date) >= 0 && (c.status === 'Challenger' || c.status === 'Open seat'));
+    $('#vo-local').innerHTML = (vc.length ? `<p>Left challengers and open-seat candidates ${st ? `in ${esc(STATE[st])}` : 'so far'}: ${vc.map(c => `<b>${esc(c.name)}</b> (${esc(c.office)}, ${esc(EL[c.election].place)})`).join(', ')}. Details are in the list above.</p>` : '')
+      + (vt.length ? `<p>Incumbents the left has named ${st ? `in ${esc(STATE[st])}` : 'so far'}: ${vt.map(x => `<b>${esc(x.name)}</b> (${esc(x.office)}; ${esc(x.status.toLowerCase())})`).join(', ')}.</p>` : '');
     $('#orgs').innerHTML = Object.values(D.orgs).filter(o => (!o.states || !st || o.states.includes(st)) && (!tk || o.t.includes(tk))).map(o => `
       <div class="org"><h3>${link([o.url, o.name])}</h3><p class="tend">${o.t.map(k => esc(D.tendencies[k].name)).join(' · ')}</p><p>${esc(o.note)}</p>${o.extra ? `<p>${link(o.extra)}</p>` : ''}${o.kind === 'left' ? '<p class="tagline">Left-populist; check each candidate</p>' : ''}${o.states ? `<p class="tagline">${o.states.map(s => esc(STATE[s])).join(', ')} only</p>` : ''}</div>`).join('');
   }
@@ -103,6 +112,7 @@
       <p class="kind-m">${orgs.length ? `Groups: ${orgs.map(o => link([o.url, o.short])).join(', ')}` : 'No organisation listed'} · ${n ? `<button type="button" class="lnk" data-tend="${k}">${n} candidate${n === 1 ? '' : 's'} listed</button>` : 'no candidates listed'}</p></div>`;
   }).join('');
   $('#kinds').addEventListener('click', e => { const b = e.target.closest('[data-tend]'); if (!b) return; $('#tend').value = b.dataset.tend; render(); $('#find').scrollIntoView(); });
+  $('#estab').innerHTML = D.establishment.map(x => `<li>${esc(x)}</li>`).join('');
   ['change', 'input'].forEach(ev => $('#pick').addEventListener(ev, render));
   $('#rec').addEventListener('change', render);
 

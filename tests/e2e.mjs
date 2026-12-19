@@ -56,6 +56,13 @@ expect('2028 shows expected, not a countdown', /Expected late June 2028/.test(aw
 await page.selectOption('#state', 'PA'); await page.fill('#q', 'pennsylvania');
 expect('Pennsylvania: Philadelphia plus statewide', await names(), ['Will Gross', 'Shawn Moss', 'Vik Patel', 'Ahmed Moor']);
 await page.screenshot({ path: `${SHOTS}/pa.png`, fullPage: true });
+await page.selectOption('#state', 'NY'); await page.fill('#q', '');
+expect('NY primary is closed', /Closed: only registered Democrats/.test(await page.textContent('#prim')), true);
+expect('NY challengers named', /Alexandria Ocasio-Cortez/.test(await page.textContent('#vo-local')) && /Hakeem Jeffries/.test(await page.textContent('#vo-local')), true);
+await page.selectOption('#state', 'CA');
+expect('CA is top-two', /Top-two/.test(await page.textContent('#prim')), true);
+await page.$eval('#voteout', el => el.scrollIntoView());
+await page.screenshot({ path: `${SHOTS}/voteout.png` });
 await page.selectOption('#state', 'WY'); await page.fill('#q', '');
 expect('Wyoming is empty', await page.$eval('.empty h3', h => h.textContent), 'No confirmed leftist candidates in Wyoming yet');
 expect('California-only org hidden in Wyoming', await page.$$eval('.org h3', h => h.some(x => /Peace and Freedom/.test(x.textContent))), false);
