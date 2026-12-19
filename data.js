@@ -1,0 +1,137 @@
+// Leftist Finder data. Every candidate needs at least one source link that shows the endorsement.
+// Keep `checked` up to date: it is shown to users. Run `node tests/validate.mjs` after editing.
+window.LF = {
+  checked: '2026-12-19',
+
+  // Kinds of left, used for the filter and labels.
+  tendencies: {
+    ds: 'Democratic socialist',
+    ml: 'Marxist–Leninist / communist',
+    trot: 'Trotskyist',
+    eco: 'Eco-socialist',
+    pop: 'Left-populist',
+  },
+
+  // Who counts. "socialist" orgs qualify a candidate on their own; "left" orgs are listed for people
+  // searching their area. Organisations that also back mainstream Democrats (Working Families Party,
+  // Our Revolution, the Congressional Progressive Caucus) are not counted on their own.
+  orgs: {
+    dsa: { name: 'Democratic Socialists of America', short: 'DSA', kind: 'socialist', t: 'ds', url: 'https://www.dsausa.org/',
+      note: 'The largest socialist group in the US. Endorsements are made by local chapters through a member vote; most chapters list them on their own website.' },
+    psl: { name: 'Party for Socialism and Liberation', short: 'PSL', kind: 'socialist', t: 'ml', url: 'https://www.pslweb.org/',
+      note: 'Marxist–Leninist party that runs its own candidates, often on Peace and Freedom or independent lines.' },
+    salt: { name: 'Socialist Alternative', short: 'Socialist Alternative', kind: 'socialist', t: 'trot', url: 'https://www.socialistalternative.org/',
+      note: 'Trotskyist group that occasionally runs independent socialist candidates for city office.' },
+    spusa: { name: 'Socialist Party USA', short: 'SPUSA', kind: 'socialist', t: 'ds', url: 'https://www.socialistpartyusa.net/',
+      note: 'Democratic socialist party that runs its own candidates, mostly for local and federal office.' },
+    green: { name: 'Green Party of the United States', short: 'Green Party', kind: 'socialist', t: 'eco', url: 'https://www.gp.org/',
+      note: 'Eco-socialist platform (public ownership, single-payer, Green New Deal). Its database lists Green candidates once they qualify for the ballot.', extra: ['https://www.gpelections.org/', 'GPUS elections database'] },
+    pfp: { name: 'Peace and Freedom Party', short: 'Peace and Freedom', kind: 'socialist', t: 'ml', url: 'https://www.peaceandfreedom.org/', states: ['CA'],
+      note: 'Socialist ballot party in California, often used by PSL and other Marxist candidates.' },
+    cpusa: { name: 'Communist Party USA', short: 'CPUSA', kind: 'socialist', t: 'ml', url: 'https://www.cpusa.org/',
+      note: 'The oldest US communist party. Members usually run in local races, often in nonpartisan or Democratic primaries.' },
+    wwp: { name: 'Workers World Party', short: 'Workers World', kind: 'socialist', t: 'ml', url: 'https://www.workers.org/',
+      note: 'Marxist–Leninist party; has run its own presidential candidates but rarely runs for office now.' },
+    swp: { name: 'Socialist Workers Party', short: 'SWP', kind: 'socialist', t: 'trot', url: 'https://themilitant.com/',
+      note: 'Runs its own candidates for mayor, council and Congress in many cities; announced in its paper, The Militant.' },
+    sep: { name: 'Socialist Equality Party', short: 'SEP', kind: 'socialist', t: 'trot', url: 'https://www.wsws.org/',
+      note: 'Trotskyist party that occasionally runs candidates; announced on the World Socialist Web Site.' },
+    vpp: { name: 'Vermont Progressive Party', short: 'Vermont Progressives', kind: 'left', t: 'pop', url: 'https://www.progressiveparty.org/', states: ['VT'],
+      note: 'Left-populist state party, strongest in Burlington. Many members also run as Democrats.' },
+    jd: { name: 'Justice Democrats', short: 'Justice Democrats', kind: 'left', t: 'pop', url: 'https://justicedemocrats.com/',
+      note: 'Backs left challengers in Democratic primaries for Congress (Medicare for All, Green New Deal, no corporate PAC money).' },
+  },
+
+  // Upcoming elections that have at least one candidate below.
+  elections: [
+    { id: 'chi-2027', place: 'Chicago', state: 'IL', date: '2027-02-23', title: 'Chicago municipal election',
+      kind: 'Nonpartisan: any registered Chicago voter can vote.',
+      runoff: 'If no one wins a majority, the top two meet in a runoff on April 6, 2027.',
+      lookup: ['https://chicago.gov/city/en/depts/mayor/provdrs/your_ward_and_alderman/svcs/find_my_alderman.html', 'Find your ward'],
+      official: ['https://chicagoelections.gov/voting', 'Chicago Board of Elections'],
+      sources: [['https://en.wikipedia.org/wiki/2027_Chicago_mayoral_election', 'Wikipedia: 2027 Chicago mayoral election']] },
+    { id: 'den-2027', place: 'Denver', state: 'CO', date: '2027-04-06', title: 'Denver municipal election',
+      kind: 'Nonpartisan, mail ballot: every registered Denver voter is mailed a ballot.',
+      runoff: 'If no one wins a majority, the top two meet in a runoff in June.',
+      lookup: ['https://www.denvervotes.org/', 'Find your council district'],
+      official: ['https://www.denvervotes.org/', 'Denver Elections Division'],
+      sources: [['https://denverite.com/2026/07/17/councilmember-shontel-lewis-will-run-for-denver-mayor/', 'Denverite, July 17, 2026']] },
+    { id: 'phl-2027', place: 'Philadelphia', state: 'PA', date: '2027-05-18', title: 'Philadelphia Democratic primary',
+      kind: 'Closed primary: only voters registered as Democrats can vote in it. The general election is November 2, 2027.',
+      closed: true,
+      lookup: ['https://vote.phila.gov/', 'Find your council district'],
+      official: ['https://vote.phila.gov/', 'Philadelphia City Commissioners'],
+      sources: [['https://www.berkspa.gov/getmedia/204214cb-6e78-4b8c-be68-d2376a43ad63/Future-Election-Dates-2026-32.pdf', 'Pennsylvania future election dates (Berks County)'], ['https://en.wikipedia.org/wiki/2027_Philadelphia_City_Council_election', 'Wikipedia: 2027 Philadelphia City Council election']] },
+  ],
+
+  // tier: 'socialist' = endorsed by (or, with rel: 'member', a member of) a socialist organisation, or running on a socialist party line.
+  //       'recommended' = a socialist group recommends a vote but says the person is not a socialist (hidden by default).
+  candidates: [
+    { name: 'Byron Sigcho-Lopez', election: 'chi-2027', office: 'Alderperson, 25th Ward', area: '25th Ward', status: 'Incumbent', tier: 'socialist', by: ['dsa'],
+      about: 'Alderperson since 2019, re-endorsed by Chicago DSA as part of its six-candidate "Socialist Slate".',
+      sources: [['https://chicagodsa.org/2026/08/15/announcing-chicago-dsas-2027-endorsements/', 'Chicago DSA, Aug 15, 2026'], ['https://news.wttw.com/2026/08/21/chicago-s-democratic-socialists-back-2-city-council-challengers-while-declining-endorse', 'WTTW, Aug 21, 2026']] },
+    { name: 'Rossana Rodriguez-Sanchez', election: 'chi-2027', office: 'Alderperson, 33rd Ward', area: '33rd Ward', status: 'Incumbent', tier: 'socialist', by: ['dsa'],
+      about: 'Alderperson since 2019, re-endorsed by Chicago DSA as part of its "Socialist Slate".',
+      sources: [['https://chicagodsa.org/2026/08/15/announcing-chicago-dsas-2027-endorsements/', 'Chicago DSA, Aug 15, 2026'], ['https://news.wttw.com/2026/08/21/chicago-s-democratic-socialists-back-2-city-council-challengers-while-declining-endorse', 'WTTW, Aug 21, 2026']] },
+    { name: 'Anthony Quezada', election: 'chi-2027', office: 'Alderperson, 35th Ward', area: '35th Ward', status: 'Incumbent', tier: 'socialist', by: ['dsa'],
+      about: 'Incumbent alderperson, re-endorsed by Chicago DSA as part of its "Socialist Slate".',
+      sources: [['https://chicagodsa.org/2026/08/15/announcing-chicago-dsas-2027-endorsements/', 'Chicago DSA, Aug 15, 2026'], ['https://news.wttw.com/2026/08/21/chicago-s-democratic-socialists-back-2-city-council-challengers-while-declining-endorse', 'WTTW, Aug 21, 2026']] },
+    { name: 'Angela Clay', election: 'chi-2027', office: 'Alderperson, 46th Ward', area: '46th Ward', status: 'Incumbent', tier: 'socialist', by: ['dsa'],
+      about: 'Alderperson since 2023, re-endorsed by Chicago DSA as part of its "Socialist Slate".',
+      sources: [['https://chicagodsa.org/2026/08/15/announcing-chicago-dsas-2027-endorsements/', 'Chicago DSA, Aug 15, 2026'], ['https://news.wttw.com/2026/08/21/chicago-s-democratic-socialists-back-2-city-council-challengers-while-declining-endorse', 'WTTW, Aug 21, 2026']] },
+    { name: 'Raheem Uqdah', election: 'chi-2027', office: 'Alderperson, 3rd Ward', area: '3rd Ward', status: 'Challenger', tier: 'socialist', by: ['dsa'],
+      about: 'Challenging incumbent Ald. Pat Dowell. Newly endorsed by Chicago DSA.',
+      sources: [['https://chicagodsa.org/2026/08/15/announcing-chicago-dsas-2027-endorsements/', 'Chicago DSA, Aug 15, 2026'], ['https://news.wttw.com/2026/08/21/chicago-s-democratic-socialists-back-2-city-council-challengers-while-declining-endorse', 'WTTW, Aug 21, 2026']] },
+    { name: 'Kalen Luciano', election: 'chi-2027', office: 'Alderperson, 44th Ward', area: '44th Ward', status: 'Challenger', tier: 'socialist', by: ['dsa'],
+      about: 'Challenging incumbent Ald. Bennett Lawson. Newly endorsed by Chicago DSA.',
+      sources: [['https://chicagodsa.org/2026/08/15/announcing-chicago-dsas-2027-endorsements/', 'Chicago DSA, Aug 15, 2026'], ['https://news.wttw.com/2026/08/21/chicago-s-democratic-socialists-back-2-city-council-challengers-while-declining-endorse', 'WTTW, Aug 21, 2026']] },
+    { name: 'Brandon Johnson', election: 'chi-2027', office: 'Mayor', area: 'Citywide', status: 'Incumbent', tier: 'recommended', by: ['dsa'],
+      about: 'Chicago DSA "recommends a vote" for Johnson but says this is not an endorsement: he is not a DSA member and does not call himself a democratic socialist, and some members criticised his budgets. His place on the ballot depended on a petition review.',
+      sources: [['https://chicagodsa.org/2026/11/20/mbj2027/', 'Chicago DSA, Nov 20, 2026'], ['https://www.nbcchicago.com/news/local/rival-campaign-says-mayor-johnson-wont-make-2027-ballot-he-disagrees/4025047/', 'NBC Chicago: ballot petition dispute']] },
+    { name: 'Shontel M. Lewis', election: 'den-2027', office: 'Mayor', area: 'Citywide', status: 'Challenger', tier: 'socialist', by: ['dsa'],
+      about: 'Denver City Council member challenging Mayor Mike Johnston. Endorsed by Denver DSA after candidate forums and an all-member vote.',
+      sources: [['https://pikapress.denverdsa.org/denver-dsa-endorses-shontel-m-lewis-for-mayor-of-denver/', 'Denver DSA, Aug 2026'], ['https://denverite.com/2026/08/26/denver-dsa-endorses-shontel-lewis-for-mayor/', 'Denverite, Aug 26, 2026']] },
+    { name: 'Poncho Espino', election: 'den-2027', office: 'City Council, District 9', area: 'District 9', status: 'Challenger', tier: 'socialist', by: ['psl'], rel: 'member',
+      about: 'Long-time PSL member and community organizer from Elyria-Swansea, running as a socialist. His platform includes a social housing authority with rent control, worker control of companies, banning data centers and ending mass surveillance.',
+      site: 'https://ponchofordenver.com/',
+      sources: [['https://ponchofordenver.com/about', 'Campaign: about Poncho'], ['https://yellowscene.com/2026/10/24/socialism-is-on-the-ballot-in-denver-for-the-2027-city-council-district-9-election/', 'Yellow Scene, Oct 24, 2026 (campaign press release)']] },
+    { name: 'Will Gross', election: 'phl-2027', office: 'City Council, 1st District', area: '1st District', status: 'Challenger', tier: 'socialist', by: ['dsa'],
+      about: 'Labor organizer with AFSCME District Council 47. Challenging incumbent Mark Squilla in the Democratic primary.',
+      site: 'https://willforphilly.com',
+      sources: [['https://www.phillydsa.org/endorsements', 'Philly DSA endorsements'], ['https://en.wikipedia.org/wiki/2027_Philadelphia_City_Council_election', 'Wikipedia: 2027 Philadelphia City Council election']] },
+    { name: 'Shawn Moss', election: 'phl-2027', office: 'City Council, at-large', area: 'Citywide', status: 'Challenger', tier: 'socialist', by: ['dsa'],
+      about: 'Tenant organizer whose campaign at Brith Sholom House led the housing authority to buy the building and keep it deeply affordable.',
+      site: 'https://www.shawnmoss4philly.com',
+      sources: [['https://www.phillydsa.org/endorsements', 'Philly DSA endorsements'], ['https://en.wikipedia.org/wiki/2027_Philadelphia_City_Council_election', 'Wikipedia: 2027 Philadelphia City Council election']] },
+    { name: 'Vik Patel', election: 'phl-2027', office: 'City Council, at-large', area: 'Citywide', status: 'Challenger', tier: 'socialist', by: ['dsa'],
+      about: 'Public interest lawyer at Community Legal Services who helped set up the city\'s Eviction Diversion Program.',
+      site: 'https://vikforphilly.com',
+      sources: [['https://www.phillydsa.org/endorsements', 'Philly DSA endorsements'], ['https://en.wikipedia.org/wiki/2027_Philadelphia_City_Council_election', 'Wikipedia: 2027 Philadelphia City Council election']] },
+  ],
+
+  // Endorsement processes known to be open, for places with nothing listed yet.
+  coming: [
+    { place: 'Boston', state: 'MA', text: 'Boston DSA\'s 2026–2027 endorsement process is open; city council elections are in November 2027.', url: 'https://bostondsa.org/endorsements/' },
+    { place: 'Philadelphia', state: 'PA', text: 'Philly DSA is taking endorsement inquiries for 2028 state legislative races.', url: 'https://www.phillydsa.org/endorsements' },
+    { place: 'Burlington', state: 'VT', text: 'The four district city council seats are up on Town Meeting Day, March 2027. The Progressive Party picks its candidates at a caucus.', url: 'https://www.progressiveparty.org/' },
+  ],
+
+  states: [['AL','Alabama'],['AK','Alaska'],['AZ','Arizona'],['AR','Arkansas'],['CA','California'],['CO','Colorado'],['CT','Connecticut'],['DE','Delaware'],['DC','District of Columbia'],['FL','Florida'],['GA','Georgia'],['HI','Hawaii'],['ID','Idaho'],['IL','Illinois'],['IN','Indiana'],['IA','Iowa'],['KS','Kansas'],['KY','Kentucky'],['LA','Louisiana'],['ME','Maine'],['MD','Maryland'],['MA','Massachusetts'],['MI','Michigan'],['MN','Minnesota'],['MS','Mississippi'],['MO','Missouri'],['MT','Montana'],['NE','Nebraska'],['NV','Nevada'],['NH','New Hampshire'],['NJ','New Jersey'],['NM','New Mexico'],['NY','New York'],['NC','North Carolina'],['ND','North Dakota'],['OH','Ohio'],['OK','Oklahoma'],['OR','Oregon'],['PA','Pennsylvania'],['RI','Rhode Island'],['SC','South Carolina'],['SD','South Dakota'],['TN','Tennessee'],['TX','Texas'],['UT','Utah'],['VT','Vermont'],['VA','Virginia'],['WA','Washington'],['WV','West Virginia'],['WI','Wisconsin'],['WY','Wyoming']],
+
+  // The "check a candidate yourself" questions. w = weight; strong = qualifies on its own.
+  checks: [
+    { id: 'soc', w: 3, strong: true, q: 'Calls themselves a socialist or democratic socialist' },
+    { id: 'org', w: 3, strong: true, q: 'Member of, or endorsed by, a socialist or communist organisation (DSA, PSL, CPUSA, Socialist Alternative, Socialist Workers Party and others) or running as a Green, Peace and Freedom or other socialist party candidate' },
+    { id: 'm4a', w: 1, q: 'Supports single-payer Medicare for All (not just a "public option")' },
+    { id: 'housing', w: 1, q: 'Supports rent control and publicly built social housing' },
+    { id: 'public', w: 1, q: 'Supports public ownership of something big: utilities, transit, broadband, banks or housing' },
+    { id: 'tax', w: 1, q: 'Supports taxing wealth directly (a wealth tax, higher taxes on billionaires and corporations)' },
+    { id: 'labor', w: 1, q: 'Backs unions in practice: joins picket lines, supports sectoral bargaining or the PRO Act' },
+    { id: 'money', w: 1, q: 'Refuses corporate PAC, real-estate and billionaire money' },
+  ],
+  flags: [
+    { id: 'corp', q: 'Takes corporate PAC or billionaire super PAC money' },
+    { id: 'cuts', q: 'Supports privatising or cutting public services' },
+    { id: 'against', q: 'Opposes Medicare for All or rent control' },
+  ],
+};

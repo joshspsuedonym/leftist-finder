@@ -1,0 +1,70 @@
+// Drives the page in a browser: search, filters, the candidate check, phone and dark mode.
+// Run: npm run e2e  (set CHROME_PATH to use a browser you already have)
+import { chromium } from 'playwright';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+const here = path.dirname(fileURLToPath(import.meta.url));
+const URL = pathToFileURL(path.join(here, '..', 'index.html')).href;
+const SHOTS = path.join(here, 'screenshots'); fs.mkdirSync(SHOTS, { recursive: true });
+const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
+const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+const errors = [];
+page.on('pageerror', e => errors.push(e.message));
+page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
+page.on('request', r => { if (!/^(file|data):/.test(r.url())) errors.push('network request: ' + r.url()); });
+await page.goto(URL);
+const names = () => page.$$eval('.cand h4', h => h.map(x => x.textContent));
+const expect = (label, got, want) => { const ok = JSON.stringify(got) === JSON.stringify(want); console.log(ok ? 'ok  ' : 'FAIL', label, ok ? '' : `got ${JSON.stringify(got)} want ${JSON.stringify(want)}`); if (!ok) errors.push(label); };
+
+expect('all states, socialists only', (await names()).length, 11);
+await page.selectOption('#tend', 'ml');
+expect('Marxist–Leninist filter', await names(), ['Poncho Espino']);
+expect('ML filter narrows the organisations', await page.$$eval('.org h3', h => h.map(x => x.textContent).includes('Democratic Socialists of America')), false);
+await page.selectOption('#tend', '');
+await page.fill('#q', 'denver district 9');
+expect('Denver district 9 plus the mayor', await names(), ['Shontel M. Lewis', 'Poncho Espino']);
+await page.fill('#q', '');
+await page.screenshot({ path: `${SHOTS}/home.png`, fullPage: true });
+await page.selectOption('#state', 'IL');
+expect('Illinois', await names(), ['Byron Sigcho-Lopez', 'Rossana Rodriguez-Sanchez', 'Anthony Quezada', 'Angela Clay', 'Raheem Uqdah', 'Kalen Luciano']);
+await page.check('#rec');
+expect('Illinois with recommendations', (await names()).includes('Brandon Johnson'), true);
+await page.fill('#q', 'Chicago 46th ward');
+expect('Chicago 46th ward', await names(), ['Angela Clay', 'Brandon Johnson']);
+await page.fill('#q', '4');
+expect('ward 4 matches nothing', await names(), []);
+await page.fill('#q', '44');
+expect('ward 44', await names(), ['Kalen Luciano']);
+await page.uncheck('#rec');
+await page.selectOption('#state', 'PA'); await page.fill('#q', 'philadelphia 1st district');
+expect('Philadelphia district 1', await names(), ['Will Gross', 'Shawn Moss', 'Vik Patel']);
+await page.selectOption('#state', 'WY'); await page.fill('#q', '');
+expect('Wyoming is empty', await page.$eval('.empty h3', h => h.textContent), 'No confirmed leftist candidates in Wyoming yet');
+expect('California-only org hidden in Wyoming', await page.$$eval('.org h3', h => h.some(x => /Peace and Freedom/.test(x.textContent))), false);
+await page.screenshot({ path: `${SHOTS}/empty.png`, fullPage: true });
+// remembered after reload
+await page.reload();
+expect('state remembered', await page.inputValue('#state'), 'WY');
+// candidate check
+const tick = async ids => { await page.$$eval('#chk input', i => i.forEach(x => { x.checked = false; })); for (const id of ids) await page.check(`#chk input[value="${id}"]`); };
+await tick(['soc', 'm4a', 'housing', 'tax']);
+expect('socialist with policies', await page.textContent('#verdict h3'), 'Leftist');
+await tick(['m4a', 'labor']);
+expect('two policies', await page.textContent('#verdict h3'), 'Progressive, not leftist');
+await tick(['m4a', 'housing', 'public', 'tax', 'labor']);
+expect('five policies', await page.textContent('#verdict h3'), 'Leftist on the economy');
+await tick(['m4a', 'housing', 'public', 'corp']);
+expect('policies plus corporate money', await page.textContent('#verdict h3'), 'Mixed record');
+await page.$eval('#check', el => el.scrollIntoView());
+await page.screenshot({ path: `${SHOTS}/check.png` });
+// phone, dark
+await page.setViewportSize({ width: 390, height: 844 });
+await page.emulateMedia({ colorScheme: 'dark' });
+await page.selectOption('#state', ''); await page.evaluate(() => scrollTo(0, 0));
+await page.screenshot({ path: `${SHOTS}/phone-dark.png`, fullPage: true });
+const wide = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth);
+expect('no sideways scrolling on a phone', wide, false);
+console.log(errors.length ? 'FAILED: ' + errors.join('; ') : 'all passed, no page errors');
+await browser.close();
+process.exit(errors.length ? 1 : 0);

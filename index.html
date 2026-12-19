@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leftist Finder</title>
+<meta name="description" content="Find economically left candidates on your ballot in the US: socialists and candidates endorsed by socialist organisations, with sources.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23c8102e'/%3E%3Cpath d='M16 6l2.6 6.3 6.8.5-5.2 4.4 1.6 6.6L16 20.3l-5.8 3.5 1.6-6.6-5.2-4.4 6.8-.5z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the results</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#" aria-label="Leftist Finder, home"><span class="mark" aria-hidden="true">★</span>Leftist Finder</a>
+    <nav aria-label="Sections"><a href="#find">Find</a><a href="#check">Check a candidate</a><a href="#how">How it works</a></nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero wrap" id="find" aria-labelledby="h-find">
+    <h1 id="h-find">Find leftist candidates on your ballot</h1>
+    <p class="lede">Candidates who are left on the economy: democratic socialists, communists and other Marxists, and people a socialist organisation has endorsed. Mainstream progressives are left out. Every name links to its source.</p>
+    <div class="warn" role="note">Candidates drop out and endorsements change, so check the sources and your official sample ballot before you vote. Last checked <time id="checked"></time>.</div>
+
+    <form class="pick" id="pick" role="search" onsubmit="return false">
+      <label class="fld"><span>Your state</span>
+        <select id="state"><option value="">All states</option></select></label>
+      <label class="fld"><span>Kind of left</span>
+        <select id="tend"><option value="">All socialists and communists</option></select></label>
+      <label class="fld grow"><span>City or ward <small>(optional)</small></span>
+        <input id="q" type="search" placeholder="e.g. Chicago, 46th Ward, Denver" autocomplete="address-level2"></label>
+    </form>
+    <label class="tog"><input type="checkbox" id="rec"><span>Also show non-socialists that a socialist group recommends</span></label>
+  </section>
+
+  <section class="wrap" aria-live="polite" id="results"></section>
+
+  <section class="wrap band" id="more" aria-labelledby="h-more">
+    <h2 id="h-more">Find more near you</h2>
+    <p class="muted">This list only has candidates with a confirmed endorsement. Most endorsements for 2027 local races and the 2028 primaries haven't been made yet. These groups publish their own lists:</p>
+    <div id="orgs" class="orgs"></div>
+    <p class="muted small">Not counted on their own: the Working Families Party, Our Revolution and the Congressional Progressive Caucus, because they also back mainstream Democrats. Use the check below for their candidates.</p>
+  </section>
+
+  <section class="wrap" id="check" aria-labelledby="h-check">
+    <h2 id="h-check">Check a candidate yourself</h2>
+    <p class="muted">For anyone on your ballot who isn't listed. Look at their website, voting record and donors, then tick what's true. Leave a box empty if you don't know.</p>
+    <form id="chk" class="chk" onsubmit="return false">
+      <fieldset><legend>Signs they're on the left</legend><div id="chk-yes"></div></fieldset>
+      <fieldset><legend>Warning signs</legend><div id="chk-no"></div></fieldset>
+    </form>
+    <div id="verdict" class="verdict" aria-live="polite"></div>
+  </section>
+
+  <section class="wrap" id="how" aria-labelledby="h-how">
+    <h2 id="h-how">How it works</h2>
+    <div class="how">
+      <div><h3>Who's included</h3><p>A candidate is listed only if they are a member of, or endorsed by, a socialist or communist organisation (from DSA and Socialist Party USA to PSL, CPUSA and the Socialist Workers Party), or run on a socialist or eco-socialist party line (Green, Peace and Freedom). Every tendency is included; the "Kind of left" filter narrows it. Each entry links to its source.</p></div>
+      <div><h3>What "left" means here</h3><p>Left on the economy: public ownership, single-payer healthcare, social housing, strong unions and taxing wealth. Social issues aren't used to sort anyone, and "progressive" Democrats who aren't socialists are left out unless you turn on recommendations.</p></div>
+      <div><h3>What it isn't</h3><p>Not affiliated with any party or organisation, and not advice on how to vote. It runs entirely in your browser: nothing you type is sent anywhere.</p></div>
+      <div><h3>Keeping it right</h3><p>Spotted a missing candidate or a mistake? <a href="https://github.com/joshspsuedonym/leftist-finder/issues">Report it</a> with a link to the endorsement. Your official sample ballot is the final word.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p>Leftist Finder · open source (MIT) · <a href="https://github.com/joshspsuedonym/leftist-finder">code</a> · Check your registration at <a href="https://www.vote.org/am-i-registered-to-vote/">vote.org</a></p>
+</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
