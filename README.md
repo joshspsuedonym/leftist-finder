@@ -21,12 +21,17 @@ the announcement of their endorsement.
 
 ## Who counts
 A candidate is listed if they are a member of, or endorsed by, a socialist or communist
-organisation, or run on a socialist or eco-socialist party line. Every tendency counts, and a
-"Kind of left" filter narrows the list:
+organisation, or run on a socialist or eco-socialist party line. Every tendency counts, and a "Kind of left" filter and guide cover them:
 - Democratic socialist: DSA, Socialist Party USA
-- Marxist–Leninist / communist: PSL, Communist Party USA, Workers World Party, Peace and Freedom (California)
-- Trotskyist: Socialist Alternative, Socialist Workers Party, Socialist Equality Party
-- Eco-socialist: Green Party Groups that also back mainstream Democrats (Working Families Party,
+- Orthodox Marxist: Marxist Unity Group (DSA caucus), Socialist Labor Party
+- Marxist–Leninist: PSL, Communist Party USA, Workers World Party, Freedom Road, Peace and Freedom (California)
+- Anti-revisionist / Stalinist: American Party of Labor
+- Maoist: Freedom Road, Revolutionary Communist Party
+- Trotskyist: Socialist Alternative, Socialist Workers Party, Socialist Equality Party, Revolutionary Communists of America
+- Eco-socialist: Green Party
+- Market socialist, libertarian socialist / anarchist, left / council communist, left accelerationist:
+  explained in the guide, though these currents rarely or never run candidates
+- Left-populist: Vermont Progressive Party, Justice Democrats (listed, but don't qualify a candidate on their own) Groups that also back mainstream Democrats (Working Families Party,
 Our Revolution, the Congressional Progressive Caucus) don't qualify someone on their own.
 Non-socialists that a socialist group only *recommends* are hidden unless you turn them on.
 

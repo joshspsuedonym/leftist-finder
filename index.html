@@ -15,7 +15,7 @@
 <header class="top">
   <div class="wrap top-in">
     <a class="brand" href="#" aria-label="Leftist Finder, home"><span class="mark" aria-hidden="true">★</span>Leftist Finder</a>
-    <nav aria-label="Sections"><a href="#find">Find</a><a href="#check">Check a candidate</a><a href="#how">How it works</a></nav>
+    <nav aria-label="Sections"><a href="#find">Find</a><a href="#kinds-sec">Kinds of left</a><a href="#check">Check a candidate</a><a href="#how">How it works</a></nav>
   </div>
 </header>
 
@@ -29,7 +29,7 @@
       <label class="fld"><span>Your state</span>
         <select id="state"><option value="">All states</option></select></label>
       <label class="fld"><span>Kind of left</span>
-        <select id="tend"><option value="">All socialists and communists</option></select></label>
+        <select id="tend"><option value="">Every tendency</option></select></label>
       <label class="fld grow"><span>City or ward <small>(optional)</small></span>
         <input id="q" type="search" placeholder="e.g. Chicago, 46th Ward, Denver" autocomplete="address-level2"></label>
     </form>
@@ -43,6 +43,12 @@
     <p class="muted">This list only has candidates with a confirmed endorsement. Most endorsements for 2027 local races and the 2028 primaries haven't been made yet. These groups publish their own lists:</p>
     <div id="orgs" class="orgs"></div>
     <p class="muted small">Not counted on their own: the Working Families Party, Our Revolution and the Congressional Progressive Caucus, because they also back mainstream Democrats. Use the check below for their candidates.</p>
+  </section>
+
+  <section class="wrap band" id="kinds-sec" aria-labelledby="h-kinds">
+    <h2 id="h-kinds">Kinds of left</h2>
+    <p class="muted">Every tendency counts here, from democratic socialists to Stalinists and accelerationists. Many never run candidates, but the groups below are where to follow them.</p>
+    <div id="kinds" class="kinds"></div>
   </section>
 
   <section class="wrap" id="check" aria-labelledby="h-check">

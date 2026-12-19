@@ -14,7 +14,7 @@
 
   $('#checked').textContent = day(D.checked).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
   $('#checked').dateTime = D.checked;
-  $('#tend').insertAdjacentHTML('beforeend', Object.entries(D.tendencies).filter(([k]) => k !== 'pop').map(([k, n]) => `<option value="${k}">${esc(n)}</option>`).join(''));
+  $('#tend').insertAdjacentHTML('beforeend', Object.entries(D.tendencies).map(([k, t]) => `<option value="${k}">${esc(t.name)}</option>`).join(''));
   $('#state').insertAdjacentHTML('beforeend', D.states.map(([c, n]) => `<option value="${c}">${esc(n)}</option>`).join(''));
 
   // remember the last search (only in this browser)
@@ -29,7 +29,7 @@
 
   function card(c) {
     const orgs = c.by.map(id => D.orgs[id].short).join(', ');
-    const kinds = [...new Set(c.by.map(id => D.tendencies[D.orgs[id].t]))].join(', ');
+    const kinds = [...new Set(c.by.flatMap(id => D.orgs[id].t))].map(k => D.tendencies[k].name).join(', ');
     const badge = c.tier === 'socialist'
       ? `<span class="badge soc">${c.rel === 'member' ? `${esc(orgs)} member` : `Endorsed by ${esc(orgs)}`}</span><span class="tend">${esc(kinds)}</span>`
       : `<span class="badge rec">Recommended by ${esc(orgs)}, not endorsed</span>`;
@@ -49,7 +49,7 @@
       const e = EL[c.election];
       if (st && e.state !== st) return false;
       if (!rec && c.tier !== 'socialist') return false;
-      if (tk && !c.by.some(id => D.orgs[id].t === tk)) return false;
+      if (tk && !c.by.some(id => D.orgs[id].t.includes(tk))) return false;
       if (!words.length) return true;
       // numbers pick a ward or district; other words must appear in the place, office or name
       const nums = words.filter(w => /^\d+$/.test(w)), text = words.filter(w => !/^\d+$/.test(w) && !/^(ward|district|the|of)$/.test(w));
@@ -77,17 +77,25 @@
       </section>`;
     }).filter(Boolean);
     const count = (blocks.join('').match(/<article/g) || []).length;
-    const where = (st ? STATE[st] : 'the US') + (tk ? ` (${D.tendencies[tk]})` : '');
+    const where = (st ? STATE[st] : 'the US') + (tk ? ` (${D.tendencies[tk].name})` : '');
     let html = blocks.length
       ? `<p class="count" role="status"><b>${count}</b> candidate${count === 1 ? '' : 's'} in ${esc(where)}${q ? ` matching "${esc($('#q').value.trim())}"` : ''}, soonest first.</p>${blocks.join('')}`
       : `<div class="empty" role="status"><h3>No confirmed leftist candidates ${q ? 'match that' : `in ${esc(where)}`} yet</h3>
-          <p>That doesn't mean there are none: most 2027 and 2028 endorsements haven't been announced. Check the groups below for your area, or use <a href="#check">the candidate check</a> on the people already running.</p></div>`;
+          ${tk && D.tendencies[tk].runs !== 'often' ? `<p><b>${esc(D.tendencies[tk].name)}:</b> ${esc(D.tendencies[tk].blurb)} ${({ never: 'This current doesn\'t run candidates, so there may never be any here.', rarely: 'Groups in this current rarely run candidates.', sometimes: 'Groups in this current run candidates now and then, usually announced closer to the election.' })[D.tendencies[tk].runs]}</p>` : ''}
+          <p>Most 2027 and 2028 endorsements haven't been announced yet. Check the groups below for your area, or use <a href="#check">the candidate check</a> on the people already running.</p></div>`;
     const soon = D.coming.filter(x => !st || x.state === st);
     if (soon.length) html += `<div class="coming"><h3>Coming up</h3><ul>${soon.map(x => `<li><b>${esc(x.place)}, ${esc(x.state)}:</b> ${esc(x.text)} ${link([x.url, 'Details'])}</li>`).join('')}</ul></div>`;
     $('#results').innerHTML = html;
-    $('#orgs').innerHTML = Object.values(D.orgs).filter(o => (!o.states || !st || o.states.includes(st)) && (!tk || o.t === tk)).map(o => `
-      <div class="org"><h3>${link([o.url, o.name])}</h3><p class="tend">${esc(D.tendencies[o.t])}</p><p>${esc(o.note)}</p>${o.extra ? `<p>${link(o.extra)}</p>` : ''}${o.kind === 'left' ? '<p class="tagline">Left-populist; check each candidate</p>' : ''}${o.states ? `<p class="tagline">${o.states.map(s => esc(STATE[s])).join(', ')} only</p>` : ''}</div>`).join('');
+    $('#orgs').innerHTML = Object.values(D.orgs).filter(o => (!o.states || !st || o.states.includes(st)) && (!tk || o.t.includes(tk))).map(o => `
+      <div class="org"><h3>${link([o.url, o.name])}</h3><p class="tend">${o.t.map(k => esc(D.tendencies[k].name)).join(' · ')}</p><p>${esc(o.note)}</p>${o.extra ? `<p>${link(o.extra)}</p>` : ''}${o.kind === 'left' ? '<p class="tagline">Left-populist; check each candidate</p>' : ''}${o.states ? `<p class="tagline">${o.states.map(s => esc(STATE[s])).join(', ')} only</p>` : ''}</div>`).join('');
   }
+  $('#kinds').innerHTML = Object.entries(D.tendencies).map(([k, t]) => {
+    const orgs = Object.values(D.orgs).filter(o => o.t.includes(k));
+    const n = D.candidates.filter(c => c.tier === 'socialist' && c.by.some(id => D.orgs[id].t.includes(k))).length;
+    return `<div class="kind-c"><h3>${esc(t.name)}</h3><p>${esc(t.blurb)}</p>
+      <p class="kind-m">${orgs.length ? `Groups: ${orgs.map(o => link([o.url, o.short])).join(', ')}` : 'No organisation listed'} · ${n ? `<button type="button" class="lnk" data-tend="${k}">${n} candidate${n === 1 ? '' : 's'} listed</button>` : 'no candidates listed'}</p></div>`;
+  }).join('');
+  $('#kinds').addEventListener('click', e => { const b = e.target.closest('[data-tend]'); if (!b) return; $('#tend').value = b.dataset.tend; render(); $('#find').scrollIntoView(); });
   ['change', 'input'].forEach(ev => $('#pick').addEventListener(ev, render));
   $('#rec').addEventListener('change', render);
 

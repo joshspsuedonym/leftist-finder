@@ -116,3 +116,9 @@ legend { font-weight: 800; padding: 0 6px; }
 .tend { font-size: 12.5px; font-weight: 600; color: var(--mute); }
 .cand-h .tend { margin-top: -2px; }
 .org p.tend { margin-top: 2px; font-size: 12.5px; text-transform: uppercase; letter-spacing: .04em; }
+.kinds { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; margin-top: 18px; }
+.kind-c { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: grid; gap: 6px; align-content: start; }
+.kind-c h3 { font-size: 17px; }
+.kind-c p { margin: 0; font-size: 14.5px; }
+.kind-m { color: var(--mute); font-size: 13.5px !important; }
+.lnk { font: inherit; color: var(--red); background: none; border: 0; padding: 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
