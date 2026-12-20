@@ -2,6 +2,8 @@
 
 **Use it online: https://joshspsuedonym.github.io/leftist-finder/**
 
+[![Screenshot of leftist-finder](.github/screenshot.png)](https://joshspsuedonym.github.io/leftist-finder/)
+
 Find economically left candidates on your ballot in the US: socialists, and candidates a socialist
 organisation has endorsed. Mainstream progressives are left out on purpose. Every candidate links to
 the announcement of their endorsement.
