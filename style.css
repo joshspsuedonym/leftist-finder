@@ -135,3 +135,19 @@ legend { font-weight: 800; padding: 0 6px; }
 .estab { margin: 6px 0 0; padding-left: 20px; display: grid; gap: 4px; font-size: 15.5px; }
 .prim p:first-child { margin-top: 0; }
 @media (max-width: 720px) { .steps > li { padding-left: 18px; padding-top: 58px; } }
+
+/* Browser surfaces */
+::selection { background: color-mix(in srgb, var(--red) 30%, transparent); color: var(--ink); }
+html { accent-color: var(--red); caret-color: var(--red); scrollbar-color: var(--line) var(--bg); }
+h1, h2, h3, h4 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+.score b, .count, time { font-variant-numeric: tabular-nums; }
+
+/* Mobile header: one swipeable row of links instead of two wrapped rows */
+@media (max-width: 720px) {
+  html { scroll-padding-top: 108px; }
+  .top-in { flex-direction: column; align-items: stretch; flex-wrap: nowrap; gap: 2px; min-height: 0; padding-top: 10px; }
+  .top nav { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -20px; padding: 0 14px 6px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 32px), transparent); mask-image: linear-gradient(90deg, transparent, #000 14px, #000 calc(100% - 32px), transparent); }
+  .top nav::-webkit-scrollbar { display: none; }
+  .top nav a { flex: none; white-space: nowrap; }
+}
